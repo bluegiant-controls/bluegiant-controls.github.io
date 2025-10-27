@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Git &amp; GitHub Workflow — Blue Giant EEC</title>
+  <meta name="description" content="Git & GitHub workflow, branching model, roles and best practices for Blue Giant firmware teams. Version 4.0." />
+  <style>
+    :root{--maxw:1100px;--muted:#475569;--accent:#2563eb}
+    body{margin:0;background:linear-gradient(180deg,#f8fafc 0%, #eef2ff 100%);color:#0f1724;font-family:Inter,system-ui,Arial}
+    .wrap{max-width:var(--maxw);margin:32px auto;padding:24px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#e0f2fe,#bfdbfe);display:flex;align-items:center;justify-content:center;font-weight:700;color:#0b3a66}
+    h1{margin:0 0 6px;font-size:20px}
+    .meta{color:var(--muted);font-size:13px;margin-bottom:18px}
+    nav{margin-left:auto}
+    a.btn{background:transparent;color:var(--accent);padding:8px 12px;border-radius:8px;text-decoration:none;font-size:13px;border:1px solid rgba(2,6,23,0.06)}
+    .card{background:linear-gradient(180deg,#ffffff,#f8fafc);padding:18px;border-radius:12px;border:1px solid rgba(2,6,23,0.04)}
+    h2{margin-top:18px}
+    pre{background:#0f1724;color:#f8fafc;padding:12px;border-radius:8px;overflow:auto}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{border:1px solid rgba(2,6,23,0.06);padding:8px;text-align:left}
+    th{background:#f1f5f9}
+    ul{margin-top:6px}
+    footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">BG</div>
+      <div>
+        <h1>Git &amp; GitHub Workflow – Team Guidelines</h1>
+        <div class="meta">Version: 4.0 · Last Updated: October 2025 · Author: Inderpreet Singh</div>
+      </div>
+      <nav>
+        <a class="btn" href="/docs.html">Back to Docs</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="card">
+        <section>
+          <h2 id="purpose">1. Purpose</h2>
+          <p>This document defines the <strong>standard Git &amp; GitHub workflow</strong> for all firmware teams. It ensures code integrity, traceability, and predictable release management across projects by clearly defining repository structure, branching and merging strategies, and role-based responsibilities (Admin / Manager / Developer).</p>
+        </section>
+
+        <section>
+          <h2 id="naming-structure">2. Repository Naming and Structure</h2>
+          <h3>Naming Convention</h3>
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Naming Format</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Firmware source code</td><td><code>projectname-fw</code></td><td><code>sensorhub-fw</code></td></tr>
+              <tr><td>Documentation</td><td><code>projectname-doc</code></td><td><code>sensorhub-doc</code></td></tr>
+              <tr><td>Shared library</td><td><code>libname-fwlib</code></td><td><code>motorctrl-fwlib</code></td></tr>
+              <tr><td>Test or simulation</td><td><code>projectname-test</code></td><td><code>sensorhub-test</code></td></tr>
+            </tbody>
+          </table>
+          <p>All documentation (system design, field test logs, hardware specs) lives in a dedicated <code>projectname-doc</code> repository. Do not commit binaries, SDKs, build artifacts, or secrets.</p>
+
+          <h3>Repository Folder Layout</h3>
+          <pre><code>projectname-fw/
+│
+├── docs/                # Developer-facing notes
+├── src/                 # Firmware source
+├── include/             # Headers
+├── build/               # Build scripts (no compiled outputs)
+├── tools/               # Flashing or analysis utilities
+├── tests/               # Unit/integration tests
+├── .gitignore
+├── README.md
+├── LICENSE
+└── CHANGELOG.md
+</code></pre>
+        </section>
+
+        <section>
+          <h2 id="branching">3. Branching Model Overview</h2>
+          <p><strong>Flow:</strong> <code>feature</code> / <code>bugfix</code> branches → <strong>development</strong> → <strong>staging</strong> → <strong>production</strong></p>
+
+          <table>
+            <thead>
+              <tr><th>Branch</th><th>Purpose</th><th>Access</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>development</strong></td><td>Active development branch. All new work starts here.</td><td>All Developers</td></tr>
+              <tr><td><strong>staging</strong></td><td>Integration and field-testing branch.</td><td>Managers only</td></tr>
+              <tr><td><strong>production</strong></td><td>Stable, released firmware in production.</td><td>Admins &amp; Managers</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Developer Branches</h3>
+          <p>All development must have a basis (work item, user story, feature or task). Feature branches should be short-lived (aim to merge within two weeks). Each developer should have only one active branch assigned to them where possible.</p>
+          <p>Examples: <code>feature/feature-name</code>, <code>bugfix/ISSUE-123</code></p>
+
+          <h3>Note on Master</h3>
+          <p>Do NOT push directly to <code>master</code> unless you are a repository maintainer. (Maintain strict protection rules.)</p>
+        </section>
+
+        <section>
+          <h2 id="roles">4. Roles, Responsibilities &amp; Permissions</h2>
+
+          <h3>Admin</h3>
+          <p>Responsible for overall integrity of repositories: create/configure repos, enforce protections, manage teams and CI/CD, approve merges to <code>production</code>, and maintain security policies (2FA, signed commits, no secrets in repos).</p>
+
+          <h3>Manager / Maintainer</h3>
+          <p>Acts as technical lead: reviews PRs to <code>development</code>, integrates stable work into <code>staging</code>, maintains changelogs, supervises testing and tags releases.</p>
+
+          <h3>Developer</h3>
+          <p>Builds, tests, and submits code via PRs. Typical workflow:</p>
+          <pre><code>git checkout -b feature/add-usb-bootloader
+# work locally, commit often
+git fetch origin
+git merge origin/development
+git push origin feature/add-usb-bootloader
+# open PR -> development
+</code></pre>
+        </section>
+
+        <section>
+          <h2 id="versioning">5. Versioning &amp; Releases</h2>
+          <p>Use semantic versioning: <code>MAJOR.MINOR.PATCH</code> (e.g., <code>v2.1.0</code>).</p>
+          <p>Release process (example):</p>
+          <pre><code>git tag -a v2.1.0 -m "Release v2.1.0 – New USB stack"
+git push origin v2.1.0
+</code></pre>
+          <p>Attach binaries in GitHub Releases (not in repo), and update <code>CHANGELOG.md</code>.</p>
+        </section>
+
+        <section>
+          <h2 id="submodules">6. Git SubModules</h2>
+          <p>Use submodules for shared libraries intended for reuse across projects. Key commands:</p>
+          <pre><code>git submodule add URL-OF-GIT-REPO
+# clone with submodules
+git clone --recurse-submodules URL
+</code></pre>
+          <p>Update submodule and commit the change in the container repo when submodule HEAD changes.</p>
+        </section>
+
+        <section>
+          <h2 id="best-practices">7. Best Practices &amp; Common Pitfalls</h2>
+          <ul>
+            <li>✅ Keep <code>development</code> clean and buildable.</li>
+            <li>✅ Use <code>.gitignore</code> aggressively.</li>
+            <li>✅ Write atomic commits and meaningful messages.</li>
+            <li>🚫 Don’t force-push shared branches.</li>
+            <li>🚫 Don’t commit binaries, SDKs, or secrets.</li>
+            <li>🚫 Don’t merge unreviewed or untested code.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 id="security">8. Security &amp; Access Matrix</h2>
+          <table>
+            <thead><tr><th>Role</th><th>Create Repos</th><th>Merge to Dev</th><th>Merge to Staging</th><th>Merge to Production</th><th>Tag Releases</th><th>Manage Access</th></tr></thead>
+            <tbody>
+              <tr><td>Admin</td><td>✅</td><td>⚠️</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+              <tr><td>Manager</td><td>❌</td><td>✅</td><td>✅</td><td>✅ (with Admin)</td><td>✅</td><td>❌</td></tr>
+              <tr><td>Developer</td><td>❌</td><td>✅ (via PR)</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+      </article>
+    </main>
+
+    <footer>
+      Blue Giant EEC — Git &amp; GitHub Workflow
+    </footer>
+  </div>
+</body>
+</html>

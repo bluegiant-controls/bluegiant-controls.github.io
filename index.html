@@ -1,151 +1,182 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>username/repo — Project Title</title>
-  <meta name="description" content="Short one-line description of the project. Replace with your repository summary.">
-
-  <!-- Open Graph / Twitter -->
-  <meta property="og:title" content="username/repo — Project Title">
-  <meta property="og:description" content="Short one-line description of the project.">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <!-- Basic styling (self-contained) -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blue Giant — EEC Department</title>
+  <meta name="description" content="Blue Giant Electronics Engineering &amp; Controls — hardware, firmware, docs, and wiki." />
   <style>
-    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#60a5fa;--glass: rgba(255,255,255,0.03)}
-    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial; background: linear-gradient(180deg,#071028 0%, #071a2b 60%);color:#e6eef6}
-    .container{max-width:980px;margin:36px auto;padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;box-shadow:0 6px 30px rgba(4,9,20,0.6)}
-    header{display:flex;gap:16px;align-items:center}
-    .logo{width:72px;height:72px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),#7dd3fc);font-weight:700;color:#04263a}
-    h1{margin:0;font-size:22px}
-    p.lead{margin:6px 0 0;color:var(--muted)}
-    .badges{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
-    a.badge{display:inline-flex;align-items:center;padding:6px 10px;border-radius:8px;background:var(--glass);text-decoration:none;color:var(--muted);font-size:13px}
-    main{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:22px}
-    .card{background:rgba(255,255,255,0.02);padding:16px;border-radius:12px}
-    h2{margin:8px 0 12px;font-size:16px}
-    pre{background:#041024;padding:12px;border-radius:8px;overflow:auto;color:#d6f0ff}
-    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
-    ul{margin:0;padding-left:18px}
-    footer{margin-top:20px;color:var(--muted);font-size:13px;text-align:center}
-    .right-col .meta{font-size:13px;color:var(--muted);margin-bottom:12px}
-    .pill{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.02);margin-right:8px}
-    .cta{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#7dd3fc);color:#04263a;text-decoration:none;font-weight:600}
-    @media (max-width:880px){main{grid-template-columns:1fr;}.right-col{order:2}}
+    :root{
+      --bg:#f8fafc; --card:#ffffff; --muted:#475569; --accent:#2563eb; --glass: rgba(2,6,23,0.04);
+      --maxw:1100px; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#f8fafc 0%, #eef2ff 100%);color:#0f1724;line-height:1.45}
+    .wrap{max-width:var(--maxw);margin:32px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    .logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,#e0f2fe,#bfdbfe);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#0b3a66;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:13px}
+    nav{margin-left:auto;display:flex;gap:8px}
+    a.btn{background:transparent;color:var(--accent);padding:8px 12px;border-radius:8px;text-decoration:none;font-size:13px;border:1px solid rgba(2,6,23,0.06)}
+    main{margin-top:12px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:600px){ .grid{grid-template-columns:1fr} header{flex-direction:column;align-items:flex-start} nav{margin-left:0} }
+    .card{background:linear-gradient(180deg,#ffffff,#f8fafc);padding:16px;border-radius:12px;border:1px solid rgba(2,6,23,0.04)}
+    .card h3{margin:0 0 8px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+    .link{padding:8px 10px;background:#f1f5f9;border-radius:8px;color:#0b3a66;text-decoration:none;font-size:13px;border:1px solid rgba(2,6,23,0.03)}
+    .repo-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .repo{display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px;background:linear-gradient(90deg, rgba(2,6,23,0.02), transparent);border:1px solid rgba(2,6,23,0.03)}
+    .repo img{width:36px;height:36px;border-radius:6px;object-fit:cover}
+    .repo .meta{flex:1}
+    .small{font-size:12px;color:var(--muted)}
+    footer{margin-top:28px;padding-top:12px;border-top:1px solid rgba(2,6,23,0.04);color:var(--muted);font-size:13px;text-align:center}
+    .search{display:flex;gap:8px}
+    input[type="search"]{background:transparent;border:1px solid rgba(2,6,23,0.06);padding:8px 10px;border-radius:8px;color:inherit;min-width:200px}
+    .pill{background:#eef2ff;padding:6px 8px;border-radius:999px;font-size:12px;color:var(--muted)}
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
-      <div class="logo">GH</div>
+      <div class="logo">BG</div>
       <div>
-        <h1>username / <strong>repo</strong></h1>
-        <p class="lead">A short descriptive tagline for your repo — one sentence that explains the project's purpose.</p>
-        <div class="badges">
-          <!-- Replace username/repo in the URLs below with your real repo path -->
-          <a class="badge" href="https://github.com/username/repo/actions" target="_blank">Build: <strong>passing</strong></a>
-          <a class="badge" href="https://github.com/username/repo" target="_blank">Stars ★ 123</a>
-          <a class="badge" href="https://img.shields.io/github/v/tag/username/repo" target="_blank">v1.2.3</a>
-        </div>
+        <h1>Blue Giant — EEC Department</h1>
+        <p class="lead">Electronics engineering & development: hardware, firmware, documentation and team wiki.</p>
       </div>
+
+      <nav>
+        <a class="btn" href="index.html">Home</a>
+        <a class="btn" href="https://github.com/bluegiant-controls" target="_blank" rel="noopener">GitHub Org</a>
+        <a class="btn" href="https://github.com/orgs/bluegiant-web/dashboard" target="_blank" rel="noopener">Software</a>
+        <a class="btn" href="hardware.html">Hardware</a>
+        <a class="btn" href="firmware.html">Firmware</a>
+        <a class="btn" href="docs.html">Docs</a>
+      </nav>
     </header>
 
     <main>
-      <section>
-        <div class="card">
-          <h2>About</h2>
-          <p>Write a brief summary of what this project does, its goals, and who should use it. Keep it short and link to more details lower in the page.</p>
-
-          <h2>Features</h2>
-          <ul>
-            <li>Feature one — short explanation.</li>
-            <li>Feature two — short explanation.</li>
-            <li>Feature three — short explanation.</li>
-          </ul>
-
-          <h2>Quick Start</h2>
-          <p>Replace the commands with the real install / run steps for your project.</p>
-          <pre><code># Clone
-git clone https://github.com/username/repo.git
-cd repo
-
-# Install
-npm install
-
-# Run
-npm start
-</code></pre>
-
-          <h2>Usage Examples</h2>
-          <p>Small examples that help a user get value quickly.</p>
-          <pre><code>// example.js
-import Project from 'repo'
-
-const app = new Project()
-app.run()
-</code></pre>
-
-          <h2>Configuration</h2>
-          <p>List important configuration options or environment variables.</p>
-          <pre><code>ENV_VAR_ONE=value
-PORT=3000
-</code></pre>
-
-          <h2>Development</h2>
-          <p>How contributors set up the project locally and run tests.</p>
-          <pre><code>npm run test
-npm run lint
-</code></pre>
-
+      <section class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <h3>Overview</h3>
+            <p>We design and develop embedded electronics, firmware, and supporting documentation. This site is the central hub for projects, repositories, SOPs, code templates and scripts.</p>
+          </div>
+          <div style="text-align:right">
+            <div class="pill">Team: EEC</div>
+            <div class="small" style="margin-top:6px">Updated: <!-- placeholder -->2025</div>
+          </div>
         </div>
 
-        <div class="card" style="margin-top:14px">
-          <h2>License</h2>
-          <p>This project is licensed under the <strong>MIT License</strong>. See <code>LICENSE</code> for details.</p>
-
-          <h2>Contributing</h2>
-          <p>Please read <code>CONTRIBUTING.md</code> for details on our code of conduct, and the process for submitting pull requests.</p>
-
-          <h2>Changelog</h2>
-          <p>See <code>CHANGELOG.md</code> for release notes and version history.</p>
+        <div class="actions" style="margin-top:14px">
+          <a class="link" href="hardware.html">Hardware Projects</a>
+          <a class="link" href="firmware.html">Firmware Projects</a>
+          <a class="link" href="docs.html">Documentation</a>
+          <a class="link" href="docs/firmware-style-guide.html">Firmware Style Guide</a>
+          <a class="link" href="docs/git-github-workflow.html">Git &amp; GitHub Workflow</a>
+          <a class="link" href="wiki/index.html">Wiki</a>
         </div>
-
       </section>
 
-      <aside class="right-col">
-        <div class="card">
-          <div class="meta">
-            <div class="pill">Language: JavaScript</div>
-            <div class="pill">License: MIT</div>
+      <section style="margin-top:18px">
+        <div class="grid">
+          <div class="card">
+            <h3>Hardware Repositories</h3>
+            <p>Boards, schematics, BOMs, mechanical integration and test procedures.</p>
+            <div class="repo-list" aria-live="polite">
+              <a class="repo" href="https://github.com/bluegiant-controls/hw-example-board" target="_blank" rel="noopener">
+                <img src="https://via.placeholder.com/64x64.png?text=PCB" alt="repo">
+                <div class="meta">
+                  <div style="font-weight:600">hw-example-board</div>
+                  <div class="small">Schematic + layout + BOM</div>
+                </div>
+                <div class="small">★ 12</div>
+              </a>
+
+              <a class="repo" href="https://github.com/bluegiant-controls/hw-power-supply" target="_blank" rel="noopener">
+                <img src="https://via.placeholder.com/64x64.png?text=PSU" alt="repo">
+                <div class="meta">
+                  <div style="font-weight:600">hw-power-supply</div>
+                  <div class="small">High-efficiency power module</div>
+                </div>
+                <div class="small">★ 8</div>
+              </a>
+            </div>
           </div>
 
-          <h2>Releases</h2>
-          <p class="muted">Latest: v1.2.3 — <a href="#">View on Releases</a></p>
+          <div class="card">
+            <h3>Firmware Repositories</h3>
+            <p>MCU code, RTOS integrations, bootloaders, tests and CI for embedded projects.</p>
+            <div class="repo-list" style="margin-top:8px">
+              <a class="repo" href="https://github.com/bluegiant-controls/fw-stm32-template" target="_blank" rel="noopener">
+                <img src="https://via.placeholder.com/64x64.png?text=FW" alt="repo">
+                <div class="meta">
+                  <div style="font-weight:600">fw-stm32-template</div>
+                  <div class="small">Project template: drivers, build, CI</div>
+                </div>
+                <div class="small">★ 21</div>
+              </a>
 
-          <h2>Repository</h2>
-          <p><a class="cta" href="https://github.com/username/repo" target="_blank">Open on GitHub</a></p>
+              <a class="repo" href="https://github.com/bluegiant-controls/fw-rtos-samples" target="_blank" rel="noopener">
+                <img src="https://via.placeholder.com/64x64.png?text=RTOS" alt="repo">
+                <div class="meta">
+                  <div style="font-weight:600">fw-rtos-samples</div>
+                  <div class="small">RTOS patterns and examples</div>
+                </div>
+                <div class="small">★ 14</div>
+              </a>
+            </div>
+          </div>
 
-          <h2 style="margin-top:14px">Support</h2>
-          <p>If you need help, open an issue or reach out on the project's discussion board.</p>
-
+          <div class="card">
+            <h3>Documentation</h3>
+            <p>Design docs, test plans, release notes and compliance paperwork.</p>
+            <div class="actions" style="margin-top:12px">
+              <a class="link" href="docs.html#designs">Design Docs</a>
+              <a class="link" href="docs.html#tests">Test Plans</a>
+              <a class="link" href="docs.html#releases">Release Notes</a>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="card" style="margin-top:12px">
-          <h2>Badges & Links</h2>
-          <p>Copy these links into your README.html or repo page (replace <code>username/repo</code>):</p>
-          <pre><code>&lt;img src="https://img.shields.io/github/stars/username/repo?style=social" alt="GitHub stars" /&gt;
-&lt;a href="https://github.com/username/repo/actions"&gt;Build Status&lt;/a&gt;
-</code></pre>
+      <section style="margin-top:18px">
+        <div class="card">
+          <h3>Wiki (SOPs, Guidelines, Templates)</h3>
+          <p>Centralized SOPs, coding & hardware guidelines, scripts, and code templates for consistent development and onboarding.</p>
+
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <a class="link" href="wiki/sops.html">SOPs</a>
+            <a class="link" href="wiki/guidelines.html">Guidelines</a>
+            <a class="link" href="wiki/templates.html">Code Templates</a>
+            <a class="link" href="wiki/scripts.html">Scripts & Tools</a>
+            <a class="link" href="wiki/index.html">Full Wiki</a>
+          </div>
+
+          <div style="margin-top:12px" class="small">Suggested pages to create first: hardware build SOP, firmware release checklist, coding standards, CI templates, testing scripts.</div>
         </div>
+      </section>
 
-      </aside>
     </main>
 
     <footer>
-      Created with ❤️ — replace the contents of this file with your project's README or GitHub Pages content.
+      <div>Blue Giant EEC — electronics development department</div>
+      <div style="margin-top:6px">
+        <a href="https://github.com/bluegiant-controls" class="small" target="_blank" rel="noopener">GitHub: github.com/bluegiant-controls</a>
+      </div>
     </footer>
   </div>
+
+  <!-- Minimal script: simple client-side search stub for future expansion -->
+  <script>
+    // Placeholder JS for future enhancements (search, analytics, dynamic repo list)
+    (function(){
+      window.bg = { repoOrg: 'bluegiant-controls' };
+      // Example: fetch repo info via GitHub API later (requires token for private repos)
+    })();
+  </script>
 </body>
 </html>

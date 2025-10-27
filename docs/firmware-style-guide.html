@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Firmware Development Style Guide — Blue Giant EEC</title>
+  <meta name="description" content="Firmware Development Style Guide for the Blue Giant EEC team. Version 7.0. Last updated October 2025." />
+  <style>
+    :root{--maxw:1100px;--muted:#475569;--accent:#2563eb}
+    body{margin:0;background:linear-gradient(180deg,#f8fafc 0%, #eef2ff 100%);color:#0f1724;font-family:Inter,system-ui,Arial}
+    .wrap{max-width:var(--maxw);margin:32px auto;padding:24px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#e0f2fe,#bfdbfe);display:flex;align-items:center;justify-content:center;font-weight:700;color:#0b3a66}
+    h1{margin:0 0 6px;font-size:20px}
+    .meta{color:var(--muted);font-size:13px;margin-bottom:18px}
+    nav{margin-left:auto}
+    a.btn{background:transparent;color:var(--accent);padding:8px 12px;border-radius:8px;text-decoration:none;font-size:13px;border:1px solid rgba(2,6,23,0.06)}
+    .card{background:linear-gradient(180deg,#ffffff,#f8fafc);padding:18px;border-radius:12px;border:1px solid rgba(2,6,23,0.04)}
+    h2{margin-top:18px}
+    pre{background:#0f1724;color:#f8fafc;padding:12px;border-radius:8px;overflow:auto}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+    ul{margin-top:6px}
+    footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">BG</div>
+      <div>
+        <h1>Firmware Development Style Guide – Team Guidelines</h1>
+        <div class="meta">Version: 7.0 · Last Updated: October 2025 · Author: Inderpreet Singh</div>
+      </div>
+      <nav>
+        <a class="btn" href="/docs.html">Back to Docs</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="card">
+        <section>
+          <h2>Source / Reference</h2>
+          <p>Original markdown and notes: <a href="https://raw.githubusercontent.com/inderpreet/inderpreet/main/s_style_guide.md" target="_blank" rel="noopener">raw style guide</a></p>
+        </section>
+
+        <section>
+          <h2 id="formatting">Formatting</h2>
+
+          <h3>Line Size</h3>
+          <p>Please keep the length of source lines to 79 characters or less, for maximum readability in the widest range of environments. Statements longer than 80 columns will be broken into sensible chunks, unless exceeding 80 columns significantly increases readability and does not hide information. Descendants are always substantially shorter than the parent and are placed substantially to the right. The same applies to function headers with a long argument list. However, never break user-visible strings such as printk messages, because that breaks the ability to grep for them.</p>
+
+          <h3>Indentations</h3>
+          <p>Indentations are 8 characters.</p>
+
+          <h3>Braces</h3>
+          <p>Put the opening brace last on the line, and put the closing brace first, thusly:</p>
+          <pre><code>if (x is true) {
+        we do y
+}
+</code></pre>
+          <p>This applies to all non-function statement blocks (if, switch, for, while, do). Functions are a special case: their opening brace goes on the next line:</p>
+          <pre><code>int function(int x)
+{
+        body of function
+}
+</code></pre>
+
+          <h3>Spaces</h3>
+          <p>Use a space after these keywords: <code>if, switch, case, for, do, while</code> but not with <code>sizeof</code>, <code>typeof</code>, <code>alignof</code>, or <code>__attribute__</code>. Do not add spaces inside parenthesized expressions. Use one space around most binary and ternary operators, but no space after unary operators. Do not leave trailing whitespace.</p>
+        </section>
+
+        <section>
+          <h2 id="naming">Naming</h2>
+          <p>GLOBAL variables (used only when necessary) must have descriptive names (e.g. <code>count_active_users()</code>). LOCAL variable names should be short and to the point (e.g. <code>i</code>, <code>tmp</code>).</p>
+        </section>
+
+        <section>
+          <h2 id="typedefs">Typedefs</h2>
+          <p>Avoid typedefs for structures and pointers. Use plain <code>struct my_structure *a;</code>. Fixed-width typedefs like <code>u8</code>/<code>u16</code>/<code>u32</code> are acceptable.</p>
+        </section>
+
+        <section>
+          <h2 id="functions">Functions</h2>
+          <p>Functions should be short (one or two screenfuls), do one thing, and have few local variables (preferably under 7–10). Separate functions in source files with one blank line.</p>
+        </section>
+
+        <section>
+          <h2 id="returns">Function return values</h2>
+          <p>Return conventions for success/failure:</p>
+          <ul>
+            <li><code>0</code> = Success</li>
+            <li><code>1</code> = Failed</li>
+          </ul>
+          <p>Other error codes should be defined centrally (e.g. <code>errors.h</code>).</p>
+        </section>
+
+        <section>
+          <h2 id="conditional-compilation">Conditional Compilation</h2>
+          <p>Avoid scattering <code>#ifdef</code>/<code>#if</code> blocks through code. Prefer providing stub functions in headers for the alternative cases and compiling out whole functions where necessary. Use <code>__maybe_unused</code> for definitions that may be unused in some configs. After any non-trivial <code>#endif</code> block, add a trailing comment with the conditional expression.</p>
+        </section>
+
+        <section>
+          <h2 id="central-exit">Centralized exiting of functions</h2>
+          <p>Using <code>goto</code> for centralized cleanup is acceptable and often cleaner than duplicating cleanup logic across multiple return points. Use descriptive label names like <code>out_free_buffer:</code> rather than generic <code>err:</code>.</p>
+          <pre><code>int fun(int a)
+{
+        int result = 0;
+        char *buffer;
+
+        buffer = kmalloc(SIZE, GFP_KERNEL);
+        if (!buffer)
+                return -ENOMEM;
+
+        if (condition1) {
+                ...
+                result = 1;
+                goto out_free_buffer;
+        }
+out_free_buffer:
+        kfree(buffer);
+        return result;
+}
+</code></pre>
+        </section>
+
+        <section>
+          <h2 id="headers">Headers</h2>
+          <p>Headers should be self-contained, end in <code>.h</code>, and include header guards. Prefer full-path guards derived from the project path, e.g.:</p>
+          <pre><code>#ifndef FOO_BAR_BAZ_H_
+#define FOO_BAR_BAZ_H_
+
+...
+
+#endif  // FOO_BAR_BAZ_H_
+</code></pre>
+        </section>
+
+        <section>
+          <h2 id="include-what-you-use">Include What You Use</h2>
+          <p>Files must directly include the headers that declare the symbols they use. Do not depend on transitive inclusion.</p>
+        </section>
+
+        <section>
+          <h2 id="inline">Inline Functions</h2>
+          <p>Use <code>inline</code> only for small functions (rough guideline: ≤ 10 lines). Avoid inlining large functions or functions with loops/switches unless justified.</p>
+        </section>
+
+        <section>
+          <h2 id="include-order">Names and Order of Includes</h2>
+          <p>Preferred order: related header, C system headers, C++ standard headers, other libraries, then project headers. Separate groups with a blank line, and sort within groups alphabetically.</p>
+        </section>
+
+        <section>
+          <h2 id="local-vars">Local Variables</h2>
+          <p>Declare variables in the narrowest scope possible and initialize them on declaration. Beware constructors/destructors in loops — hoist objects out of heavy loops if needed for efficiency.</p>
+        </section>
+
+        <section>
+          <h2 id="commenting">Commenting</h2>
+          <p>Comments should explain WHAT the code does, not HOW. Prefer well-structured code over explanatory comments. Use the multi-line kernel-style comment block for file headers and longer descriptions.</p>
+          <pre><code>/****************************************************************************
+ * File Name: mbr3_api.c
+ *
+ * Version 1.00
+ *
+ * Author: ip_v1
+ *
+ * Description:
+ *   This file contains the code to access CY8CMBR3xxx Touch chips
+ ****************************************************************************/
+</code></pre>
+        </section>
+
+        <section>
+          <h2 id="templates">Templates</h2>
+          <h3>Function Header</h3>
+          <pre><code>/******************************************************************************
+ * Function Name: bgc_sys_init
+ ******************************************************************************
+ *
+ * Summary:
+ *  This function is used to initialize the system
+ *
+ * Parameters:
+ *
+ * Return:
+ *
+ *******************************************************************************/
+</code></pre>
+        </section>
+
+        <section>
+          <h2 id="references">Reference</h2>
+          <ul>
+            <li><a href="https://www.kernel.org/doc/html/v4.10/process/coding-style.html" target="_blank">Linux Kernel Coding Style</a></li>
+            <li><a href="https://google.github.io/styleguide/cppguide.html" target="_blank">Google C++ Style Guide</a></li>
+            <li>The C Programming Language (K&R)</li>
+            <li>The Practice of Programming (Kernighan &amp; Pike)</li>
+          </ul>
+        </section>
+
+      </article>
+    </main>
+
+    <footer>
+      Blue Giant EEC — Firmware Development Style Guide
+    </footer>
+  </div>
+</body>
+</html>
